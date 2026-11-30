@@ -2,15 +2,15 @@
 
 Code for the master's thesis *Deep Learning for Return Prediction using Limit Order Book Data: A Transformer-Based Approach* (Matteo Taytard, ETH Zürich). The model predicts short-horizon Bitcoin returns from 100 ms limit-order-book snapshots, under a walk-forward protocol that trains only on the past.
 
-This repository is a fork of [Leonardo Berti's TLOB](https://github.com/LeonardoBerti00/TLOB) (MIT). The original model and the stock-trend classification pipeline are described in Berti and Kasneci, arXiv:2502.15757. The changes here turn that model into a continuous-return forecaster: smoothed and raw return targets, single- and multi-horizon heads, temporal-only or dual attention, Huber loss, and a warm walk-forward loop with optional pretraining.
-
-Market data, checkpoints, and run outputs are not in this repository. Each machine keeps those under `TLOB_DATA_DIR` and `TLOB_CKPT_DIR`.
-
 ## Thesis
 
 The write-up will be the arXiv preprint of the thesis. This line is the place to put that link once the preprint is live:
 
-> Thesis: _arXiv link to be added._
+> Thesis: _link to be added._
+
+This repository is a fork of [Leonardo Berti's TLOB](https://github.com/LeonardoBerti00/TLOB) (MIT). The original model and the stock-trend classification pipeline are described in Berti and Kasneci, arXiv:2502.15757. The changes here turn that model into a continuous-return forecaster: smoothed and raw return targets, single- and multi-horizon heads, temporal-only or dual attention, Huber loss, and a warm walk-forward loop with optional pretraining.
+
+Market data, checkpoints, and run outputs are not in this repository. Each machine keeps those under `TLOB_DATA_DIR` and `TLOB_CKPT_DIR`.
 
 ## Setup
 

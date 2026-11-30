@@ -20,7 +20,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-`requirements.txt` pins the CUDA 12.1 PyTorch wheel. On a Mac or a CPU-only machine, install a matching `torch` build and then the rest of the file.
+`requirements.txt` pins the CUDA 12.1 PyTorch wheel and `onnxruntime-gpu`. On a Mac or a CPU-only machine, install a matching `torch` build, replace `onnxruntime-gpu` with `onnxruntime`, and then install the rest of the file.
 
 Weights & Biases is optional. Pass `experiment.is_wandb=false` to train without it. `constants.py` reads `WANDB_API` only when logging is turned on, and the key in the repository is empty.
 
@@ -28,8 +28,8 @@ Weights & Biases is optional. Pass `experiment.is_wandb=false` to train without 
 
 `preprocessing/btc.py` builds the book from either source:
 
-1. **Kaggle**, the default when `dataset.source=tardis`. `BTCDataBuilder` downloads `siavashraz/bitcoin-perpetualbtcusdtp-limit-order-book-data`.
-2. **Local Binance parquet**, when `dataset.source=local_binance_parquet` and `dataset.local_binance_dir` points at `<root>/symbol=BTCUSDT/date=YYYY-MM-DD/part.parquet`.
+1. **Kaggle** (`dataset.source=tardis`, the default). The option keeps its upstream name, but it downloads the Kaggle dataset [`siavashraz/bitcoin-perpetualbtcusdtp-limit-order-book-data`](https://www.kaggle.com/datasets/siavashraz/bitcoin-perpetualbtcusdtp-limit-order-book-data) through `kagglehub`. You need a Kaggle account with API credentials configured, and the data is subject to the dataset's own terms.
+2. **Local Binance parquet** (`dataset.source=local_binance_parquet`). Set `dataset.local_binance_dir` to a root laid out as `<root>/symbol=BTCUSDT/date=YYYY-MM-DD/part.parquet`. Each file holds one day of book snapshots with a `timestamp` column (Unix epoch in s, ms, µs, or ns, or a date string) and `asks[i].price`, `asks[i].amount`, `bids[i].price`, `bids[i].amount` for levels `i = 0..9`. Binance book data is not redistributed here; collect or license it yourself and convert it to this layout.
 
 Walk-forward mode writes `full_raw.npy`, `pct_change.npy`, and `ts.npy`. The single-split mode writes `train.npy`, `val.npy`, and `test.npy`. Paths come from the environment:
 
@@ -124,7 +124,7 @@ scripts/                         Seed aggregation, ablation check, Slurm jobs
 
 ## Citation
 
-Thesis preprint: add the arXiv bibtex here once the identifier exists.
+A BibTeX entry for the thesis will be added once the arXiv preprint is available.
 
 The model this repository starts from:
 

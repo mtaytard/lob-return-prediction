@@ -11,7 +11,6 @@ artifacts on disk — no model checkpoints or forecast parquets required.
 
 Typical local usage (only needs numpy + pandas; no PyTorch):
 
-    cd paper7_test/TLOB
     python scripts/find_best_oracle_fold_window.py \\
       --data-dir ./local_btc \\
       --horizon 10 \\
@@ -20,8 +19,8 @@ Typical local usage (only needs numpy + pandas; no PyTorch):
       --pretrain-minutes 720
 
 Download from cluster (minimum):
-    scp user@login.torch.hpc.nyu.edu:/scratch/$USER/tlob_data/BTC/pct_change.npy ./local_btc/BTC/
-    scp user@login.torch.hpc.nyu.edu:/scratch/$USER/tlob_data/BTC/ts.npy ./local_btc/BTC/
+    scp user@cluster:/scratch/$USER/tlob_data/BTC/pct_change.npy ./local_btc/BTC/
+    scp user@cluster:/scratch/$USER/tlob_data/BTC/ts.npy ./local_btc/BTC/
 
 Optional (validate against an existing run's parquets):
     scp -r user@cluster:.../forecasts/ ./local_forecasts/

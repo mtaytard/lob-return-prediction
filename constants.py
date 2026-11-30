@@ -133,7 +133,7 @@ DIR_SAVED_MODEL = os.environ.get("TLOB_CKPT_DIR", os.path.join(DATA_DIR, "checkp
 DIR_EXPERIMENTS = os.environ.get("TLOB_EXPERIMENTS_DIR", os.path.join(DATA_DIR, "experiments"))
 RECON_DIR = os.environ.get("TLOB_RECON_DIR", os.path.join(DATA_DIR, "reconstructions"))
 
-PROJECT_NAME = "EvolutionData"
+PROJECT_NAME = "Project-name"
 SPLIT_RATES = [0.8, 0.1, 0.1]
-WANDB_API = ""
-WANDB_USERNAME = ""
+WANDB_API = "your API"
+WANDB_USERNAME = "Your username"
